@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather API</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #000 !important;
+        overflow: hidden;
+        position: relative;
+        transition: 0.5s;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--bg);
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        z-index: -1;
+        transition: 0.5s;
+      }
+      .main-section {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        height: 100vh;
+        padding-bottom: 100px;
+        background: transparent;
+        gap: 50px;
+      }
+
+      .main-section-left {
+        width: 60%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        backdrop-filter: blur(26px);
+        height: 50vh;
+        border: 2px solid rgba(255, 255, 255, 0.08);
+        border-radius: 100px;
+        padding-bottom: 75px;
+      }
+
+      .left-left h3 {
+        font-size: 150px !important;
+        color: whitesmoke;
+      }
+
+      #cityname {
+        color: rgb(234, 230, 230);
+        padding-top: 150px;
+        font-size: 70px;
+        font-weight: 700;
+      }
+
+      #dateandtime {
+        color: whitesmoke;
+      }
+
+      .main-section-right {
+        width: 40%;
+        height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        backdrop-filter: blur(15px);
+        border: 2px solid rgba(255, 255, 255, 0.08);
+        margin-top: 150px;
+        overflow: hidden;
+        border-radius: 150px;
+      }
+
+      #city_input {
+        width: 100%;
+        max-width: 320px;
+        padding: 14px 20px;
+        background: rgba(255, 255, 255, 0.08);
+        border: none;
+        border-radius: 14px;
+        color: white;
+        font-size: 16px;
+        font-weight: 500;
+        outline: none;
+        backdrop-filter: blur(10px);
+      }
+
+      #city_input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      #city_input:focus {
+        box-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .input-div {
+        display: flex;
+        justify-content: center;
+        margin-top: 30px;
+        gap: 10px;
+      }
+
+      .search-btn {
+        width: 55px;
+        height: 55px;
+        border: none;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        font-size: 22px;
+      }
+
+      .main-section-right h3 {
+        color: white;
+        font-family: sans-serif;
+        font-weight: 700;
+        font-size: 28px !important;
+      }
+
+      .small-desc-stats {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      #small-desc {
+        display: flex;
+        gap: 50px;
+      }
+
+      .small-desc-detail {
+        color: azure !important;
+        font-size: 22px;
+      }
+
+      .desc-value {
+        color: azure !important;
+        font-size: 22px;
+      }
+
+      #weather-icon {
+        font-size: 80px;
+        color: white;
+      }
+
+      hr {
+        width: 100%;
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="main-section">
+        <div class="main-section-left">
+          <div class="left-left">
+            <h3 id="temparature">16°</h3>
+          </div>
+
+          <div class="left-right">
+            <div class="left-right-left">
+              <h4 id="cityname">London</h4>
+              <br />
+              <h6 id="dateandtime"></h6>
+            </div>
+
+            <div class="left-right-right">
+              <span id="weather-icon">
+                <i class="bi bi-cloud-fill"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="main-section-right">
+          <div class="input-div">
+            <input
+              type="text"
+              id="city_input"
+              placeholder="Search Location..."
+            />
+
+            <button class="search-btn" id="search-btn">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+
+          <h3>Weather Details</h3>
+
+          <div class="weather-detailsl">
+            <h3 id="small-desc-heading"></h3>
+
+            <div class="small-desc-stats">
+              <div id="small-desc">
+                <span class="small-desc-detail">Temp Max:</span>
+                <span class="desc-value" id="temp-max">19°</span>
+              </div>
+
+              <hr />
+
+              <div id="small-desc">
+                <span class="small-desc-detail">Temp Min:</span>
+                <span class="desc-value" id="temp-min">15°</span>
+              </div>
+
+              <hr />
+
+              <div id="small-desc">
+                <span class="small-desc-detail">Humidity:</span>
+                <span class="desc-value" id="humidity">58%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const apiKey = "7c5b8939bafcfe98c6c49c868d8dd44b";
+
+      const cityInput = document.getElementById("city_input");
+      const searchBtn = document.getElementById("search-btn");
+
+      async function getWeather(city) {
+        const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+        try {
+          const response = await fetch(url);
+          const data = await response.json();
+
+          document.getElementById("temparature").innerHTML =
+            `${Math.round(data.main.temp)}°`;
+
+          document.getElementById("cityname").innerHTML = data.name;
+
+          document.getElementById("temp-max").innerHTML =
+            `${Math.round(data.main.temp_max)}°`;
+
+          document.getElementById("temp-min").innerHTML =
+            `${Math.round(data.main.temp_min)}°`;
+
+          document.getElementById("humidity").innerHTML =
+            `${data.main.humidity}%`;
+
+          document.getElementById("small-desc-heading").innerHTML =
+            data.weather[0].main;
+
+          document.getElementById("dateandtime").innerHTML =
+            new Date().toLocaleString();
+
+          const weather = data.weather[0].main;
+
+          const icon = document.getElementById("weather-icon");
+
+          if (weather === "Clear") {
+            icon.innerHTML = `<i class="bi bi-brightness-high-fill"></i>`;
+
+            document.body.style.background =
+              "linear-gradient(to right, #ff9800, #ff5722)";
+
+            document.body.style.setProperty(
+              "--bg",
+              `linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+              url('clear.jpg')`,
+            );
+          } else if (weather === "Clouds") {
+            icon.innerHTML = `<i class="bi bi-cloud-fill"></i>`;
+
+            document.body.style.background =
+              "linear-gradient(to right, #4b79a1, #283e51)";
+
+            document.body.style.setProperty(
+              "--bg",
+              `linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+              url('cloudy.jpg')`,
+            );
+          } else if (weather === "Rain") {
+            icon.innerHTML = `<i class="bi bi-cloud-rain-heavy-fill"></i>`;
+
+            document.body.style.background =
+              "linear-gradient(to right, #141e30, #243b55)";
+
+            document.body.style.setProperty(
+              "--bg",
+              `linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+              url('rain.jpg')`,
+            );
+          } else if (weather === "Snow") {
+            icon.innerHTML = `<i class="bi bi-snow"></i>`;
+
+            document.body.style.background =
+              "linear-gradient(to right, #83a4d4, #b6fbff)";
+
+            document.body.style.setProperty(
+              "--bg",
+              `linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)),
+              url('winter.jpg')`,
+            );
+          } else if (weather === "Thunderstorm") {
+            icon.innerHTML = `<i class="bi bi-cloud-lightning-rain-fill"></i>`;
+
+            document.body.style.background =
+              "linear-gradient(to right, #232526, #414345)";
+
+            document.body.style.setProperty(
+              "--bg",
+              `linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+              url('thunderstorm.jpg')`,
+            );
+          } else {
+            icon.innerHTML = `<i class="bi bi-cloud-haze2-fill"></i>`;
+
+            document.body.style.background =
+              "linear-gradient(to right, #485563, #29323c)";
+
+            document.body.style.setProperty(
+              "--bg",
+              `linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+              url('https://images.unsplash.com/photo-1499346030926-9a72daac6c63?q=80&w=1974&auto=format&fit=crop')`,
+            );
+          }
+        } catch (error) {
+          alert("City Not Found");
+        }
+      }
+
+      searchBtn.addEventListener("click", () => {
+        getWeather(cityInput.value);
+      });
+
+      cityInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          getWeather(cityInput.value);
+        }
+      });
+
+      getWeather("London");
+    </script>
+  </body>
+</html>
